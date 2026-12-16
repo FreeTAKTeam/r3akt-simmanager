@@ -317,7 +317,10 @@ impl Manager {
     fn validate_local(&self) -> Result<Parameters, String> {
         let (_, template) = self.current().ok_or("Select a template.")?;
         let values = self.parameters()?;
-        template.instantiate(&template.read_artifacts(&self.root)?, &values)?;
+        template.instantiate(
+            &groundsim::experiment_manager::read_artifacts(template, &self.root)?,
+            &values,
+        )?;
         Ok(values)
     }
 
@@ -375,7 +378,10 @@ impl Manager {
         }
         let (_, template) = self.current().ok_or("Select a template.")?;
         let values = self.validate_local()?;
-        let definition = template.instantiate(&template.read_artifacts(&self.root)?, &values)?;
+        let definition = template.instantiate(
+            &groundsim::experiment_manager::read_artifacts(template, &self.root)?,
+            &values,
+        )?;
         Ok((template.name.clone(), definition.config))
     }
 
@@ -396,8 +402,7 @@ impl Manager {
             .map_err(|error| error.to_string())?
         } else {
             let (_, template) = self.current().ok_or("Select a template.")?;
-            template
-                .read_artifacts(&self.root)?
+            groundsim::experiment_manager::read_artifacts(template, &self.root)?
                 .remove("scenario")
                 .ok_or("The template has no scenario.")?
         };
@@ -459,7 +464,8 @@ impl Manager {
                         .collect::<Result<_, _>>()?,
                 };
                 let rows = sweep.expand(&self.parameters()?, limits)?;
-                let artifacts = template.read_artifacts(&self.root)?;
+                let artifacts =
+                    groundsim::experiment_manager::read_artifacts(template, &self.root)?;
                 let ticks = rows.iter().try_fold(0u64, |ticks, values| {
                     let definition = template.instantiate(&artifacts, values)?;
                     ticks

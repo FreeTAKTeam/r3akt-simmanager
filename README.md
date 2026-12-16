@@ -13,7 +13,7 @@ The code and its history were moved from [DafrionTech/DigitalRust](https://githu
 
 Nothing is copied from the shared libraries; they are Git dependencies at fixed revisions:
 
-- DigitalRust `9d157266a0fae10dffa11e9b4923bf44bc3b34fb`: the four simulation crates, `dionysus-theme`, `dionysus-visualization` and `dionysus-ui-rune` (root `Cargo.toml`).
+- DigitalRust `ca10a368c658d8940adbbda23fd9edca4f3b8ea2`: the five simulation crates (including `digitalrust-simulation-c2sim`, the ADR-028 C2SIM layers), `dionysus-theme`, `dionysus-visualization` and `dionysus-ui-rune` (root `Cargo.toml`). This revision is the head of the unmerged DigitalRust PR #212; re-pin to its merge commit on `main` once it lands.
 - Rune `c8424ac797a2a7097a3530607c9ecadef37deec6`, the revision that DigitalRust revision uses, with the same `[patch.crates-io]` forks.
 - RCH `e806f43fa76827fa9567eb021f6b5810c25635b3` and LXMF-rs `df14417135ad7b20f19a539705594dd8122a0f89`, only with GroundSim's `rch-live` feature (`crates/groundsim/Cargo.toml`).
 

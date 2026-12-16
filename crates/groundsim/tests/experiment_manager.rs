@@ -313,3 +313,28 @@ fn simmanager_profile_archives_and_replays_the_scaled_board() {
         read(paths(&replay)[0]).report_sha256
     );
 }
+
+#[test]
+fn c2sim_layers_come_from_the_pinned_crate_and_files_from_the_repository() {
+    let root = root();
+    let library = TemplateLibrary::discover(&root.join("experiments/templates")).unwrap();
+    for (path, template) in library.templates {
+        let artifacts = experiment_manager::read_artifacts(&template, &root).unwrap();
+        let layers = &template.model_references.metamodel_layers;
+        assert_eq!(artifacts.len(), 4 + layers.len(), "{}", path.display());
+        assert_eq!(
+            artifacts["metamodel/0"],
+            digitalrust_simulation_c2sim::CORE_LAYER.as_bytes()
+        );
+        assert_eq!(
+            artifacts["metamodel/1"],
+            digitalrust_simulation_c2sim::SMX_PROFILE.as_bytes()
+        );
+        for (index, layer) in layers.iter().enumerate().skip(2) {
+            assert_eq!(
+                artifacts[&format!("metamodel/{index}")],
+                fs::read(root.join(layer)).unwrap()
+            );
+        }
+    }
+}

@@ -159,13 +159,54 @@ pub fn prepare_profile(
             template.domain
         ));
     }
-    let artifacts = Arc::new(template.read_artifacts(root)?);
+    let artifacts = Arc::new(read_artifacts(&template, root)?);
     let definition = template.instantiate(&artifacts, values)?;
     Ok(ExperimentRun {
         definition,
         artifacts,
         replay: None,
     })
+}
+
+/// The ADR-028 C2SIM layer a template names by its DigitalRust path, from `digitalrust-simulation-c2sim`.
+fn c2sim_layer(path: &str) -> Option<&'static str> {
+    match path {
+        "crates/digitalrust-simulation-c2sim/data/c2sim-core-layer.json" => {
+            Some(digitalrust_simulation_c2sim::CORE_LAYER)
+        }
+        "crates/digitalrust-simulation-c2sim/data/c2sim-smx-profile.json" => {
+            Some(digitalrust_simulation_c2sim::SMX_PROFILE)
+        }
+        _ => None,
+    }
+}
+
+/// `ExperimentTemplate::read_artifacts`, except that the C2SIM layers come from the pinned
+/// `digitalrust-simulation-c2sim` crate, which this repository does not copy (ADR-031). Every
+/// other artifact is read and checked by the library as before; the bytes, and so the digests,
+/// are those of the files in DigitalRust.
+pub fn read_artifacts(template: &ExperimentTemplate, root: &Path) -> Result<Artifacts, String> {
+    let layers = &template.model_references.metamodel_layers;
+    let mut on_disk = template.clone();
+    on_disk.model_references.metamodel_layers = layers
+        .iter()
+        .filter(|path| c2sim_layer(path).is_none())
+        .cloned()
+        .collect();
+    let mut artifacts = on_disk.read_artifacts(root)?;
+    let mut files = (0..on_disk.model_references.metamodel_layers.len())
+        .map(|index| artifacts.remove(&format!("metamodel/{index}")))
+        .collect::<Vec<_>>()
+        .into_iter()
+        .flatten();
+    for (index, path) in layers.iter().enumerate() {
+        let bytes = match c2sim_layer(path) {
+            Some(text) => text.as_bytes().to_vec(),
+            None => files.next().ok_or("missing metamodel layer")?,
+        };
+        artifacts.insert(format!("metamodel/{index}"), bytes);
+    }
+    Ok(artifacts)
 }
 
 pub struct Silent;

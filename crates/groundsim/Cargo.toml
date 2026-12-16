@@ -14,6 +14,7 @@ digitalrust-simulation.workspace = true
 digitalrust-simulation-krabmaga.workspace = true
 digitalrust-simulation-fabric.workspace = true
 digitalrust-simulation-hybrid.workspace = true
+digitalrust-simulation-c2sim.workspace = true
 serde = { version = "1", features = ["derive"] }
 serde_json.workspace = true
 # Not used directly: krABMaga's plotters pulls font-kit, and Rune's fontique turns on

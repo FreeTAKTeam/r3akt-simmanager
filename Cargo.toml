@@ -9,16 +9,20 @@ license = "EPL-2.0"
 [workspace.lints.rust]
 unsafe_code = "forbid"
 
-# DigitalRust, pinned by revision (ADR-031). No code is copied from it. The Rune revision below must
-# stay the one this DigitalRust revision's clients/dionysus-ui-rune/Cargo.toml pins: bump them together.
+# DigitalRust, pinned by revision (ADR-031). No code is copied from it. This revision is the head of
+# the unmerged DigitalRust PR #212 (branch corvo/simulation-c2sim-crate, which adds
+# digitalrust-simulation-c2sim); re-pin every entry to its merge commit on main once that PR lands.
+# The Rune revision below must stay the one this DigitalRust revision's
+# clients/dionysus-ui-rune/Cargo.toml pins: bump them together.
 [workspace.dependencies]
-digitalrust-simulation = { git = "https://github.com/DafrionTech/DigitalRust", rev = "9d157266a0fae10dffa11e9b4923bf44bc3b34fb" }
-digitalrust-simulation-krabmaga = { git = "https://github.com/DafrionTech/DigitalRust", rev = "9d157266a0fae10dffa11e9b4923bf44bc3b34fb" }
-digitalrust-simulation-fabric = { git = "https://github.com/DafrionTech/DigitalRust", rev = "9d157266a0fae10dffa11e9b4923bf44bc3b34fb" }
-digitalrust-simulation-hybrid = { git = "https://github.com/DafrionTech/DigitalRust", rev = "9d157266a0fae10dffa11e9b4923bf44bc3b34fb" }
-dionysus-theme = { git = "https://github.com/DafrionTech/DigitalRust", rev = "9d157266a0fae10dffa11e9b4923bf44bc3b34fb" }
-dionysus-visualization = { git = "https://github.com/DafrionTech/DigitalRust", rev = "9d157266a0fae10dffa11e9b4923bf44bc3b34fb" }
-dionysus-ui-rune = { git = "https://github.com/DafrionTech/DigitalRust", rev = "9d157266a0fae10dffa11e9b4923bf44bc3b34fb" }
+digitalrust-simulation = { git = "https://github.com/DafrionTech/DigitalRust", rev = "ca10a368c658d8940adbbda23fd9edca4f3b8ea2" }
+digitalrust-simulation-krabmaga = { git = "https://github.com/DafrionTech/DigitalRust", rev = "ca10a368c658d8940adbbda23fd9edca4f3b8ea2" }
+digitalrust-simulation-fabric = { git = "https://github.com/DafrionTech/DigitalRust", rev = "ca10a368c658d8940adbbda23fd9edca4f3b8ea2" }
+digitalrust-simulation-c2sim = { git = "https://github.com/DafrionTech/DigitalRust", rev = "ca10a368c658d8940adbbda23fd9edca4f3b8ea2" }
+digitalrust-simulation-hybrid = { git = "https://github.com/DafrionTech/DigitalRust", rev = "ca10a368c658d8940adbbda23fd9edca4f3b8ea2" }
+dionysus-theme = { git = "https://github.com/DafrionTech/DigitalRust", rev = "ca10a368c658d8940adbbda23fd9edca4f3b8ea2" }
+dionysus-visualization = { git = "https://github.com/DafrionTech/DigitalRust", rev = "ca10a368c658d8940adbbda23fd9edca4f3b8ea2" }
+dionysus-ui-rune = { git = "https://github.com/DafrionTech/DigitalRust", rev = "ca10a368c658d8940adbbda23fd9edca4f3b8ea2" }
 rune = { git = "https://github.com/anomalyco/rune", rev = "c8424ac797a2a7097a3530607c9ecadef37deec6" }
 rune-kit = { git = "https://github.com/anomalyco/rune", rev = "c8424ac797a2a7097a3530607c9ecadef37deec6", default-features = false }
 serde_json = { version = "1", features = ["float_roundtrip"] }

@@ -9,6 +9,8 @@ publish = false
 workspace = true
 
 [dependencies]
+# Reads experiment templates the way the director does (C2SIM layers from the pinned crate).
+groundsim = { path = "../../crates/groundsim" }
 digitalrust-simulation-hybrid.workspace = true
 dionysus-theme.workspace = true
 dionysus-ui-rune.workspace = true
