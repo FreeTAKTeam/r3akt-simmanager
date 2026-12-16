@@ -1,6 +1,6 @@
 # Experimental design
 
-Experiments G–O are JSON files in `examples/groundsim/data/hybrid/experiments/`. Each holds a generic `ExperimentConfig`, the 2.1 fields, a `research` block (question, variable, confounds, seed sets) and `arms`. An arm's fields replace the top-level fields for that arm. Common settings for G–N: 80 ticks, SD inputs as experiment A, no disruptions or interventions, `scoring: authoritative`, `observation: shared` unless an arm overrides it, `scenario: armor` (N: `armor-n`). LogisticsUnit and MedicalUnit are not listed in any composition, so each side keeps 2 of each.
+Experiments G–O are JSON files in `crates/groundsim/data/hybrid/experiments/`. Each holds a generic `ExperimentConfig`, the 2.1 fields, a `research` block (question, variable, confounds, seed sets) and `arms`. An arm's fields replace the top-level fields for that arm. Common settings for G–N: 80 ticks, SD inputs as experiment A, no disruptions or interventions, `scoring: authoritative`, `observation: shared` unless an arm overrides it, `scenario: armor` (N: `armor-n`). LogisticsUnit and MedicalUnit are not listed in any composition, so each side keeps 2 of each.
 
 ## Side A and mirroring
 

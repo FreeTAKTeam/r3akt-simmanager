@@ -7,7 +7,7 @@
 //! (MLP v2/v3, Utility, BehaviourTree).
 //!
 //! Alternating rounds refine MLP-v3 and MLP-v2 against the updated pool and save improved
-//! weights to `examples/groundsim/data/mlp3-policy.json` and `mlp2-policy.json`.
+//! weights to `crates/groundsim/data/mlp3-policy.json` and `mlp2-policy.json`.
 
 use digitalrust_simulation::{Event, Publisher};
 use digitalrust_simulation_hybrid::ExperimentConfig;

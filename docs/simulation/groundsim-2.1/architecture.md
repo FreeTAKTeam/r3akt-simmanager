@@ -1,6 +1,6 @@
 # Architecture
 
-All 2.1 code is in the GroundSim application (`examples/groundsim`). No simulation crate (`digitalrust-simulation`, `-krabmaga`, `-fabric`, `-hybrid`) and no `Cargo.toml` changed; no dependency was added.
+All 2.1 code is in the GroundSim application (`crates/groundsim`). No simulation crate (`digitalrust-simulation`, `-krabmaga`, `-fabric`, `-hybrid`) and no `Cargo.toml` changed; no dependency was added.
 
 ## Modules
 
@@ -45,7 +45,7 @@ Native-agent games therefore use the MCP server path too. The coordinator, SD mo
 ## Boundaries
 
 - Behaviour and rules stay in the application, behind the existing `Behaviour` and `Rules` traits ([ADR-027](../../adr/ADR-027-simulation.md)).
-- The new kinds extend `MilitaryUnit` through `Metamodel::compose` ([ADR-028](../../adr/ADR-028-c2sim-metamodel.md)).
-- SD stocks stay authoritative in Simlin; 2.1 resource rules only change per-piece caps and costs on the ABM side ([ADR-029](../../adr/ADR-029-hybrid-simulation.md)).
+- The new kinds extend `MilitaryUnit` through `Metamodel::compose` ([ADR-028](https://github.com/DafrionTech/DigitalRust/blob/9d157266a0fae10dffa11e9b4923bf44bc3b34fb/docs/adr/ADR-028-c2sim-metamodel.md)).
+- SD stocks stay authoritative in Simlin; 2.1 resource rules only change per-piece caps and costs on the ABM side ([ADR-029](https://github.com/DafrionTech/DigitalRust/blob/9d157266a0fae10dffa11e9b4923bf44bc3b34fb/docs/adr/ADR-029-hybrid-simulation.md)).
 - New event type `hybrid.defence_applied` travels in the existing event envelope.
 - The GroundSim MCP server remains an example-local interface, not the reusable MCP adapter of ADR-007.

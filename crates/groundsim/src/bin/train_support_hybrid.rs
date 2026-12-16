@@ -10,7 +10,7 @@
 //!   - Completed logistics resupplies (`hybrid.resource_transferred`) & heals (`hybrid.medical_completed`)
 //!   - Reduced starvation (`hybrid.supply_requested`)
 //!
-//! Saves improved weights to `examples/groundsim/data/support-policy.json`.
+//! Saves improved weights to `crates/groundsim/data/support-policy.json`.
 
 use digitalrust_simulation::{Event, Publisher};
 use digitalrust_simulation_hybrid::ExperimentConfig;

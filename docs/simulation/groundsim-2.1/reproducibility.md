@@ -68,7 +68,7 @@ The spectator's director accepts the same agent names, `+kinds` and boards, for 
 
 The two scripts that produced [experimental-results.md](experimental-results.md), as run on 2026-12-13 from `target/groundsim-2.1/` (not versioned, so copied here). Build first with `cargo build --release -p groundsim --bin bench_hybrid`. Outputs go to `docs/simulation/groundsim-2.1/results/`, which is git-ignored.
 
-Round 1 (every arm of I, J, G, H, K, L, M, N; round-1 model files — to reproduce now, copy the four round-1 policy files `data/hybrid/training/{armor-policy,mlp-v21-policy,mlp3-v21-policy,mlp5-v21-policy}-round1.json` over `examples/groundsim/data/<same name without -round1>.json` and rebuild, since the files are embedded; `mlp4-v21-policy.json` is used by no evaluated arm):
+Round 1 (every arm of I, J, G, H, K, L, M, N; round-1 model files — to reproduce now, copy the four round-1 policy files `data/hybrid/training/{armor-policy,mlp-v21-policy,mlp3-v21-policy,mlp5-v21-policy}-round1.json` over `crates/groundsim/data/<same name without -round1>.json` and rebuild, since the files are embedded; `mlp4-v21-policy.json` is used by no evaluated arm):
 
 ```sh
 for e in i j g h k l m; do

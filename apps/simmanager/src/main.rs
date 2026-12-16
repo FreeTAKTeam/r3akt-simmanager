@@ -13,9 +13,9 @@
 //!       5. Causal Loop Diagram R1/B1/B2 (`dionysus_visualization::flow::flow`)
 //!   - CSV/JSON & Dionysus SVG export
 //!
-//! Usage (from DigitalRust repo root):
-//!   cargo run --manifest-path clients/dionysus-ui-rune/Cargo.toml --example groundsim_hybrid
-//!   cargo run --manifest-path clients/dionysus-ui-rune/Cargo.toml --example groundsim_hybrid -- --csv /tmp/groundsim-e.csv --svg-dir /tmp/groundsim-svgs
+//! Usage (from the repository root):
+//!   cargo run -p simmanager
+//!   cargo run -p simmanager -- --csv /tmp/groundsim-e.csv --svg-dir /tmp/groundsim-svgs
 
 use dionysus_theme::{Appearance, Look, ThemeId};
 use dionysus_ui_rune::architecture_view::{self, ArchitectureView, HasArchitectureView};
@@ -647,8 +647,8 @@ impl Drop for LiveSession {
     }
 }
 
-/// A workspace binary built next to this example: example binaries live in
-/// target/<profile>/examples/<name>; workspace binaries one level up in target/<profile>/<name>.
+/// A workspace binary built next to this app: binaries live in target/<profile>/<name>; the
+/// parent directory is searched too.
 fn sibling_binary(name: &str) -> Option<PathBuf> {
     let exe = std::env::current_exe().ok()?;
     let dir = exe.parent()?;
@@ -661,12 +661,12 @@ fn sibling_binary(name: &str) -> Option<PathBuf> {
 fn find_repo_root() -> PathBuf {
     let cwd = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
     if cwd.join("target/debug/hybrid_director").is_file()
-        || cwd.join("examples/groundsim/data/hybrid").is_dir()
+        || cwd.join("crates/groundsim/data/hybrid").is_dir()
     {
         return cwd;
     }
     if let Some(parent) = cwd.parent().and_then(Path::parent)
-        && parent.join("examples/groundsim/data/hybrid").is_dir()
+        && parent.join("crates/groundsim/data/hybrid").is_dir()
     {
         return parent.to_path_buf();
     }

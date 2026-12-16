@@ -6,13 +6,20 @@ edition = "2024"
 rust-version = "1.89"
 license = "EPL-2.0"
 
+[lints]
+workspace = true
+
 [dependencies]
-digitalrust-simulation = { path = "../../crates/digitalrust-simulation" }
-digitalrust-simulation-krabmaga = { path = "../../crates/digitalrust-simulation-krabmaga" }
-digitalrust-simulation-fabric = { path = "../../crates/digitalrust-simulation-fabric" }
-digitalrust-simulation-hybrid = { path = "../../crates/digitalrust-simulation-hybrid" }
+digitalrust-simulation.workspace = true
+digitalrust-simulation-krabmaga.workspace = true
+digitalrust-simulation-fabric.workspace = true
+digitalrust-simulation-hybrid.workspace = true
 serde = { version = "1", features = ["derive"] }
-serde_json = { version = "1", features = ["float_roundtrip"] }
+serde_json.workspace = true
+# Not used directly: krABMaga's plotters pulls font-kit, and Rune's fontique turns on
+# yeslogic-fontconfig-sys/dlopen in a shared workspace build; font-kit only compiles with that when
+# its matching feature is on. Same locked version as before (ADR-031 restructure).
+font-kit = { version = "0.14", features = ["source-fontconfig-dlopen"] }
 
 [features]
 default = []

@@ -37,7 +37,7 @@ Lifecycle: a template is instantiated as a definition. A batch schedules runs. E
 
 ![Experiment execution and result metamodel](experiment-execution.png)
 
-[Editable Dionysus model](experiment-metamodel.uml)
+[Editable Dionysus model](https://github.com/DafrionTech/DigitalRust/blob/9d157266a0fae10dffa11e9b4923bf44bc3b34fb/docs/simulation/experiment-metamodel.uml)
 
 From the repository root, regenerate the diagram with:
 

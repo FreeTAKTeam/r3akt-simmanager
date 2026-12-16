@@ -1,0 +1,18 @@
+[package]
+name = "simmanager"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+digitalrust-simulation-hybrid.workspace = true
+dionysus-theme.workspace = true
+dionysus-ui-rune.workspace = true
+dionysus-visualization.workspace = true
+rune.workspace = true
+rune-kit.workspace = true
+serde_json.workspace = true

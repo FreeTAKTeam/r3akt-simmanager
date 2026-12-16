@@ -11,13 +11,13 @@
     "metamodel_layers": [
       "docs/simulation/c2sim-core-layer.json",
       "docs/simulation/c2sim-smx-profile.json",
-      "examples/groundsim/data/ground-metamodel.json"
+      "crates/groundsim/data/ground-metamodel.json"
     ],
-    "scenario": "examples/groundsim/data/hybrid/ground-hybrid-scenario.json",
-    "sd_model": "examples/groundsim/data/hybrid/groundsim-resources.xmile",
-    "bindings": "examples/groundsim/data/hybrid/groundsim-bindings.json"
+    "scenario": "crates/groundsim/data/hybrid/ground-hybrid-scenario.json",
+    "sd_model": "crates/groundsim/data/hybrid/groundsim-resources.xmile",
+    "bindings": "crates/groundsim/data/hybrid/groundsim-bindings.json"
   },
-  "base_config": "examples/groundsim/data/hybrid/experiments/experiment_e_human_intervention.json",
+  "base_config": "crates/groundsim/data/hybrid/experiments/experiment_e_human_intervention.json",
   "parameters": [
     {
       "id": "duration_ticks",

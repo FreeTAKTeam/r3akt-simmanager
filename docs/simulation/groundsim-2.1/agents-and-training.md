@@ -45,7 +45,7 @@ done
 
 ## Training logs and results (round 1)
 
-The round-1 logs and replaced files are kept as evidence under `examples/groundsim/data/hybrid/training/` with a `-round1` suffix (`<target>-v21-training-round1.json`, and `<file>-round1.json` for each policy file round 2 replaced); no code loads them. Each run writes `examples/groundsim/data/hybrid/training/<target>-v21-training.json` (generations run, seeds, validation history, baseline and best validation scores, saved or not, wall time under `timing`). These logs are the evidence; the table repeats them.
+The round-1 logs and replaced files are kept as evidence under `crates/groundsim/data/hybrid/training/` with a `-round1` suffix (`<target>-v21-training-round1.json`, and `<file>-round1.json` for each policy file round 2 replaced); no code loads them. Each run writes `crates/groundsim/data/hybrid/training/<target>-v21-training.json` (generations run, seeds, validation history, baseline and best validation scores, saved or not, wall time under `timing`). These logs are the evidence; the table repeats them.
 
 | Target | Output file | Generations run | Wall time (s, 12 threads) | Validation win score baseline → best (points diff) | Saved |
 |---|---|---|---|---|---|

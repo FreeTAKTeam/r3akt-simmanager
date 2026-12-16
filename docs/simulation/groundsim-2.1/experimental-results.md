@@ -15,9 +15,9 @@ Side A is red in the unmirrored game. G–N play the armor scenarios (50×25, 80
 | Run | Scope | Models | Result files | Wall time (12 threads) |
 |---|---|---|---|---|
 | Round 1 | every arm of I, J, G, H, K, L, M, N | round-1 `*-21` and kind-agent files | `results/eval-{i,j,g,h,k,l,m,n}.json` | I 941 s, J 227 s, G 401 s, H 478 s, K 336 s, L 302 s, M 571 s, N 462 s |
-| Round 2 | only arms that use `*-21` or `+kinds` agents, plus every arm of O | round-2 files (current `examples/groundsim/data/`) | `results/round2/eval-<exp>-<arm>.json` | 66–418 s per arm |
+| Round 2 | only arms that use `*-21` or `+kinds` agents, plus every arm of O | round-2 files (current `crates/groundsim/data/`) | `results/round2/eval-<exp>-<arm>.json` | 66–418 s per arm |
 
-Paths are relative to this folder. Schema `groundsim-2.1-experiment-result/1`; 0 failed games and 0 conservation violations in every arm. The files were written on 2026-12-13 (file modification time); the git revision and working-tree state were not recorded in them. The result files are git-ignored (about 99 MB for round 1 and 47 MB for round 2); to regenerate them, build `bench_hybrid` in release mode and run the two scripts in [reproducibility.md](reproducibility.md#evaluation-scripts) with the matching model files in `examples/groundsim/data/` (round 1: the `*-round1.json` files under `data/hybrid/training/` in place of the current ones).
+Paths are relative to this folder. Schema `groundsim-2.1-experiment-result/1`; 0 failed games and 0 conservation violations in every arm. The files were written on 2026-12-13 (file modification time); the git revision and working-tree state were not recorded in them. The result files are git-ignored (about 99 MB for round 1 and 47 MB for round 2); to regenerate them, build `bench_hybrid` in release mode and run the two scripts in [reproducibility.md](reproducibility.md#evaluation-scripts) with the matching model files in `crates/groundsim/data/` (round 1: the `*-round1.json` files under `data/hybrid/training/` in place of the current ones).
 
 In round 2, `mlp2-21` and the drone agent (`aerial`) did not pass the gate and kept their round-1 weights, so H `utility_kinds_vs_utility` (drones only, no tank) used the same models in both rounds and its two files give identical summaries. `mlp4-21` exists only from round 2 and no evaluated arm uses it.
 

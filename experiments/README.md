@@ -1,10 +1,10 @@
 # R3AKT Experiment Manager
 
-From the DigitalRust repository root, build the director and open the Rune client.
+From the repository root, build the director and open the Rune client.
 
 ```sh
 cargo build --locked -p groundsim --bin hybrid_director
-cargo run --locked --manifest-path clients/dionysus-ui-rune/Cargo.toml --example groundsim_hybrid
+cargo run --locked -p simmanager
 ```
 
 ## Design and execute
@@ -18,7 +18,7 @@ The template library is under `experiments/templates`. Set `R3AKT_TEMPLATE_DIR` 
 
 ## GroundSim 2.1
 
-The Designer opens A–F on **SimManager 2.1 (60×43)**, matching the live board in PR #203. Use the board button to switch to **Original template** for the original A–F scenarios. Experiment I uses the 2.1 board with shared observation and authoritative scoring. The 2.1 fixture in `examples/groundsim/data/hybrid/simmanager-21.json` was produced from the existing armor scenario using `apply_composition` with the upstream 10/1/1 roster on both sides, then `scale_board` to 60×43. Definitions freeze the selected scenario, metamodel layers and duration. Imported definitions and replay always use their archived settings.
+The Designer opens A–F on **SimManager 2.1 (60×43)**, matching the live board in PR #203. Use the board button to switch to **Original template** for the original A–F scenarios. Experiment I uses the 2.1 board with shared observation and authoritative scoring. The 2.1 fixture in `crates/groundsim/data/hybrid/simmanager-21.json` was produced from the existing armor scenario using `apply_composition` with the upstream 10/1/1 roster on both sides, then `scale_board` to 60×43. Definitions freeze the selected scenario, metamodel layers and duration. Imported definitions and replay always use their archived settings.
 
 The live view includes the floating side panels, full-page diagrams, Help, and Red, Blue or Both Director targets. The application opens on **Live Simulation** with the simulation idle. Select **Template Library** to configure a run. For the original command-line experiments A–O, use `hybrid_director --experiment <letter>`. Mirrored arms stay in `bench_hybrid`.
 

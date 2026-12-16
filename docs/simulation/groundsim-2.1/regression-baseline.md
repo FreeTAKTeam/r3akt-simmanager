@@ -1,6 +1,6 @@
 # Regression baseline
 
-Test: `examples/groundsim/tests/legacy_baseline.rs`. Fixture: `examples/groundsim/tests/fixtures/legacy_baseline.json`.
+Test: `crates/groundsim/tests/legacy_baseline.rs`. Fixture: `crates/groundsim/tests/fixtures/legacy_baseline.json`.
 
 ## What was captured
 

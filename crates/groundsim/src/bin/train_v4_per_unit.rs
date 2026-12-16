@@ -9,7 +9,7 @@
 //! Disruption, Delayed Services) and shuffled unit slots/teams, each individual unit's
 //! survival rate, remaining HP, and battle outcome are tracked. The highest-surviving
 //! battle-tested agents breed the next generation, and the top survivor is validated
-//! head-to-head against V4, V3, and V2 and saved as `examples/groundsim/data/mlp5-policy.json`.
+//! head-to-head against V4, V3, and V2 and saved as `crates/groundsim/data/mlp5-policy.json`.
 
 use std::collections::BTreeMap;
 use std::fs;

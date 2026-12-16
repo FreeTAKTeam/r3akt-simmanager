@@ -1,16 +1,16 @@
-//! Multi-threaded adversarial fine-tuning trainer for `MlpV2Policy` directly inside the
-//! GroundSim 2.0 50x25 10v10 no-stacking hybrid SD/ABM arena against `MlpV3Policy`.
+//! Multi-threaded fine-tuning trainer for `MlpV3Policy` directly inside the GroundSim 2.0
+//! 50x25 10v10 hybrid SD/ABM arena against `MlpV2Policy`.
 //!
-//! Warm-starts from `examples/groundsim/data/mlp2-policy.json`, evaluates candidates using
-//! mirrored Red/Blue hybrid runs against the current `MlpV3Policy`, and saves the improved
-//! `mlp2-policy.json` if it outperforms baseline on held-out seeds.
+//! Warm-starts from `crates/groundsim/data/mlp3-policy.json`, evaluates candidates using
+//! mirrored Red/Blue hybrid runs (with Simlin resource dynamics, LogisticsUnit & MedicalUnit),
+//! and saves the improved policy if it outperforms the baseline on held-out seeds.
 
 use digitalrust_simulation::{Event, Publisher};
 use digitalrust_simulation_hybrid::ExperimentConfig;
 use groundsim::{
     doctrine::{Doctrine, TeamBehaviour},
     hybrid::run_groundsim_experiment,
-    mlp::{MlpV2Policy, MlpV3Policy, V2_PARAM_COUNT},
+    mlp::{MlpV2Policy, MlpV3Policy, V3_PARAM_COUNT},
 };
 use std::{
     env, fs,
@@ -30,7 +30,7 @@ impl Publisher for NoopPub {
 struct Rng(u64);
 impl Rng {
     fn new(seed: u64) -> Self {
-        Self(seed ^ 0x517cc1b727220a95)
+        Self(seed ^ 0x9e3779b97f4a7c15)
     }
     fn next_u64(&mut self) -> u64 {
         let mut x = self.0;
@@ -84,15 +84,15 @@ impl MatchStats {
 fn eval_one_game(
     base_cfg: &ExperimentConfig,
     seed: u64,
-    v2_as_blue: bool,
-    v2: &Arc<MlpV2Policy>,
+    v3_as_red: bool,
     v3: &Arc<MlpV3Policy>,
+    v2: &Arc<MlpV2Policy>,
 ) -> MatchStats {
     let mut cfg = base_cfg.clone();
     cfg.seed = seed;
     cfg.duration_ticks = 90;
 
-    let behaviour = if v2_as_blue {
+    let behaviour = if v3_as_red {
         TeamBehaviour::new(Doctrine::Mlp3, Doctrine::Mlp2)
             .with_mlp3_policy(Arc::clone(v3))
             .with_mlp2_policy(Arc::clone(v2))
@@ -137,10 +137,10 @@ fn eval_one_game(
         .copied()
         .unwrap_or(0.0);
 
-    let (my_s, opp_s, my_a, opp_a, my_svc, opp_svc) = if v2_as_blue {
-        (b_score, r_score, b_alive, r_alive, b_svc, r_svc)
-    } else {
+    let (my_s, opp_s, my_a, opp_a, my_svc, opp_svc) = if v3_as_red {
         (r_score, b_score, r_alive, b_alive, r_svc, b_svc)
+    } else {
+        (b_score, r_score, b_alive, r_alive, b_svc, r_svc)
     };
 
     let (w, l, d, outcome_bonus) = if my_s > opp_s || (my_s == opp_s && my_a > opp_a) {
@@ -168,8 +168,8 @@ fn eval_one_game(
 fn eval_seeds_parallel(
     configs: &[ExperimentConfig],
     seeds: &[u64],
-    v2: &Arc<MlpV2Policy>,
     v3: &Arc<MlpV3Policy>,
+    v2: &Arc<MlpV2Policy>,
     threads: usize,
 ) -> MatchStats {
     let mut jobs = Vec::new();
@@ -189,11 +189,14 @@ fn eval_seeds_parallel(
             let res = Arc::clone(&results);
             s.spawn(move || {
                 loop {
-                    let job = { q.lock().unwrap().pop() };
-                    let Some((ji, ci, seed, v2_as_blue)) = job else {
+                    let job = {
+                        let mut guard = q.lock().unwrap();
+                        guard.pop()
+                    };
+                    let Some((ji, ci, seed, v3_as_red)) = job else {
                         break;
                     };
-                    let st = eval_one_game(&configs[ci], seed, v2_as_blue, v2, v3);
+                    let st = eval_one_game(&configs[ci], seed, v3_as_red, v3, v2);
                     res.lock().unwrap()[ji] = st;
                 }
             });
@@ -216,7 +219,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .cloned()
     };
 
-    let generations: usize = option("--gens").and_then(|s| s.parse().ok()).unwrap_or(24);
+    let generations: usize = option("--gens").and_then(|s| s.parse().ok()).unwrap_or(28);
     let pop_pairs: usize = option("--pop-pairs")
         .and_then(|s| s.parse().ok())
         .unwrap_or(8);
@@ -226,18 +229,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let lr: f64 = option("--lr").and_then(|s| s.parse().ok()).unwrap_or(0.04);
     let out_path = option("--out")
         .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("data/mlp2-policy.json"));
+        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("data/mlp3-policy.json"));
 
     let threads = thread::available_parallelism()
         .map(|n| n.get())
         .unwrap_or(4)
         .min(16);
 
-    let v3: Arc<MlpV3Policy> = Arc::new(serde_json::from_str(include_str!(
-        "../../data/mlp3-policy.json"
+    let v2: Arc<MlpV2Policy> = Arc::new(serde_json::from_str(include_str!(
+        "../../data/mlp2-policy.json"
     ))?);
-    let baseline_v2: MlpV2Policy =
-        serde_json::from_str(include_str!("../../data/mlp2-policy.json"))?;
+    let baseline_v3: MlpV3Policy =
+        serde_json::from_str(include_str!("../../data/mlp3-policy.json"))?;
 
     let exp_a: ExperimentConfig = serde_json::from_str(include_str!(
         "../../data/hybrid/experiments/experiment_a_baseline.json"
@@ -247,18 +250,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     ))?;
     let train_cfgs = vec![exp_a.clone(), exp_b.clone()];
     let val_cfgs = vec![exp_a, exp_b];
-    let val_seeds: Vec<u64> = (2001..=2006).collect(); // 24 mirrored hybrid games
+    let val_seeds: Vec<u64> = (1001..=1006).collect(); // 24 mirrored hybrid games
 
     let start = Instant::now();
     println!(
-        "=== Hybrid 50x25 10v10 MLP-v2 Adversarial Fine-Tuning vs MLP-v3 (gens={generations}, pop={}, threads={threads}) ===",
+        "=== Hybrid 50x25 10v10 MLP-v3 Fine-Tuning (gens={generations}, pop={}, sigma={sigma}, lr={lr}, threads={threads}) ===",
         pop_pairs * 2
     );
 
-    let base_arc = Arc::new(baseline_v2.clone());
-    let base_val = eval_seeds_parallel(&val_cfgs, &val_seeds, &base_arc, &v3, threads);
+    let base_arc = Arc::new(baseline_v3.clone());
+    let base_val = eval_seeds_parallel(&val_cfgs, &val_seeds, &base_arc, &v2, threads);
     println!(
-        "Baseline MLP-v2 vs MLP-v3 (24 held-out games): W={} L={} D={} ({:.1}% win, score {:+.1}, surv {:+.2})",
+        "Baseline MLP-v3 vs MLP-v2 (24 held-out hybrid games): W={} L={} D={} ({:.1}% win, avg score diff {:+.1}, avg surv diff {:+.2})",
         base_val.wins,
         base_val.losses,
         base_val.draws,
@@ -267,25 +270,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         base_val.surv_diff / base_val.games() as f64,
     );
 
-    let mut theta: Vec<f64> = baseline_v2.to_flat().into_iter().map(f64::from).collect();
-    assert_eq!(theta.len(), V2_PARAM_COUNT);
+    let mut theta: Vec<f64> = baseline_v3.to_flat().into_iter().map(f64::from).collect();
+    assert_eq!(theta.len(), V3_PARAM_COUNT);
 
     let mut best_theta = theta.clone();
     let mut best_val = base_val;
 
-    let mut rng = Rng::new(20261213);
-    let mut m = vec![0.0f64; V2_PARAM_COUNT];
-    let mut v = vec![0.0f64; V2_PARAM_COUNT];
+    let mut rng = Rng::new(20261212);
+    // Adam state for stable NES updates
+    let mut m = vec![0.0f64; V3_PARAM_COUNT];
+    let mut v = vec![0.0f64; V3_PARAM_COUNT];
     let (beta1, beta2, eps_adam) = (0.9, 0.999, 1e-8);
 
     for g_idx in 1..=generations {
-        let cur_sigma = sigma * (1.0 - 0.5 * (g_idx as f64 / generations as f64));
-        let gen_seeds = [77 + (g_idx as u64) * 19, 211 + (g_idx as u64) * 23];
+        let cur_sigma = sigma * (1.0 - 0.55 * (g_idx as f64 / generations as f64));
+        let gen_seeds = [42 + (g_idx as u64) * 13, 100 + (g_idx as u64) * 17];
 
+        // Antithetic perturbations
         let mut noises: Vec<Vec<f64>> = Vec::with_capacity(pop_pairs * 2);
-        let mut candidates: Vec<Arc<MlpV2Policy>> = Vec::with_capacity(pop_pairs * 2);
+        let mut candidates: Vec<Arc<MlpV3Policy>> = Vec::with_capacity(pop_pairs * 2);
         for _ in 0..pop_pairs {
-            let eps: Vec<f64> = (0..V2_PARAM_COUNT).map(|_| rng.normal()).collect();
+            let eps: Vec<f64> = (0..V3_PARAM_COUNT).map(|_| rng.normal()).collect();
             let plus: Vec<f32> = theta
                 .iter()
                 .zip(&eps)
@@ -296,12 +301,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .zip(&eps)
                 .map(|(&w, &e)| (w - cur_sigma * e) as f32)
                 .collect();
-            candidates.push(Arc::new(MlpV2Policy::from_flat(&plus)?));
-            candidates.push(Arc::new(MlpV2Policy::from_flat(&minus)?));
-            noises.push(eps.clone());
-            noises.push(eps.into_iter().map(|e| -e).collect());
+            candidates.push(Arc::new(MlpV3Policy::from_flat(&plus)?));
+            candidates.push(Arc::new(MlpV3Policy::from_flat(&minus)?));
+            let neg_eps: Vec<f64> = eps.iter().map(|&e| -e).collect();
+            noises.push(eps);
+            noises.push(neg_eps);
         }
 
+        // Evaluate all candidates in parallel
         let cand_jobs: Vec<usize> = (0..candidates.len()).collect();
         let queue = Arc::new(Mutex::new(cand_jobs));
         let results = Arc::new(Mutex::new(vec![MatchStats::default(); candidates.len()]));
@@ -312,16 +319,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 let res = Arc::clone(&results);
                 let cands = &candidates;
                 let cfgs = &train_cfgs;
-                let v3_ref = &v3;
+                let v2_ref = &v2;
                 s.spawn(move || {
                     loop {
                         let idx = { q.lock().unwrap().pop() };
                         let Some(idx) = idx else { break };
                         let mut st = MatchStats::default();
                         for &seed in &gen_seeds {
+                            // Antithetic pairs (+eps, -eps) share the same experiment config.
                             let ci = (seed as usize + idx / 2) % cfgs.len();
-                            st.add(eval_one_game(&cfgs[ci], seed, true, &cands[idx], v3_ref));
-                            st.add(eval_one_game(&cfgs[ci], seed, false, &cands[idx], v3_ref));
+                            st.add(eval_one_game(&cfgs[ci], seed, true, &cands[idx], v2_ref));
+                            st.add(eval_one_game(&cfgs[ci], seed, false, &cands[idx], v2_ref));
                         }
                         res.lock().unwrap()[idx] = st;
                     }
@@ -335,7 +343,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let var = fits.iter().map(|f| (f - mean_fit).powi(2)).sum::<f64>() / fits.len() as f64;
         let std_fit = var.sqrt().max(1e-6);
 
-        let mut grad = vec![0.0f64; V2_PARAM_COUNT];
+        // NES gradient estimate + Adam step
+        let mut grad = vec![0.0f64; V3_PARAM_COUNT];
         for (i, &f) in fits.iter().enumerate() {
             let norm_f = (f - mean_fit) / std_fit;
             for (g, &e) in grad.iter_mut().zip(&noises[i]) {
@@ -344,7 +353,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         let scale = 1.0 / (fits.len() as f64 * cur_sigma);
         let t_f = g_idx as f64;
-        for j in 0..V2_PARAM_COUNT {
+        for j in 0..V3_PARAM_COUNT {
             let g = grad[j] * scale;
             m[j] = beta1 * m[j] + (1.0 - beta1) * g;
             v[j] = beta2 * v[j] + (1.0 - beta2) * g * g;
@@ -356,7 +365,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let pop_wins: u64 = pop_stats.iter().map(|s| s.wins).sum();
         let pop_games: u64 = pop_stats.iter().map(|s| s.games()).sum();
         println!(
-            "Gen {:02}/{:02} ({:.1}s) | MLP-v2 pop win {:.1}% | mean fit {:+.1}",
+            "Gen {:02}/{:02} ({:.1}s) | pop win {:.1}% | mean fit {:+.1}",
             g_idx,
             generations,
             start.elapsed().as_secs_f64(),
@@ -364,12 +373,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             mean_fit
         );
 
+        // Validate every 4 generations and on the final generation
         if g_idx % 4 == 0 || g_idx == generations {
             let cur_params: Vec<f32> = theta.iter().map(|&x| x as f32).collect();
-            let cur_pol = Arc::new(MlpV2Policy::from_flat(&cur_params)?);
-            let val = eval_seeds_parallel(&val_cfgs, &val_seeds, &cur_pol, &v3, threads);
+            let cur_pol = Arc::new(MlpV3Policy::from_flat(&cur_params)?);
+            let val = eval_seeds_parallel(&val_cfgs, &val_seeds, &cur_pol, &v2, threads);
             println!(
-                "  [VAL gen {:02}] MLP-v2 vs MLP-v3 (24 games): W={} L={} D={} ({:.1}% win, score {:+.1}, surv {:+.2})",
+                "  [VAL gen {:02}] vs MLP-v2 (24 games): W={} L={} D={} ({:.1}% win, score {:+.1}, surv {:+.2})",
                 g_idx,
                 val.wins,
                 val.losses,
@@ -382,13 +392,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 best_val = val;
                 best_theta = theta.clone();
                 println!(
-                    "  *** New best MLP-v2 checkpoint! ({:.1}% win rate vs v3) ***",
+                    "  *** New best MLP-v3 checkpoint! ({:.1}% win rate) ***",
                     val.win_rate()
                 );
             }
-            if val.win_rate() >= 55.0 && g_idx >= 12 {
+            if val.win_rate() >= 75.0 && g_idx >= 12 {
                 println!(
-                    "  *** Competitive parity/advantage (>=55% win rate vs v3) reached! Stopping early. ***"
+                    "  *** Strong victory threshold (>=75% win rate) reached! Stopping early. ***"
                 );
                 break;
             }
@@ -397,11 +407,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     if best_val.fitness > base_val.fitness {
         let best_params: Vec<f32> = best_theta.iter().map(|&x| x as f32).collect();
-        let best_policy = MlpV2Policy::from_flat(&best_params)?;
+        let best_policy = MlpV3Policy::from_flat(&best_params)?;
         let json = serde_json::to_string_pretty(&best_policy)?;
         fs::write(&out_path, json)?;
         println!(
-            "\nSaved improved MLP-v2 to {} — Held-out 24-game win rate vs MLP-v3: {:.1}% -> {:.1}% (W={} L={} D={})",
+            "\nSaved improved MLP-v3 to {} — Held-out 24-game win rate vs MLP-v2: {:.1}% -> {:.1}% (W={} L={} D={})",
             out_path.display(),
             base_val.win_rate(),
             best_val.win_rate(),

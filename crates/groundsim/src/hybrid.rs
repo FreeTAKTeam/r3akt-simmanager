@@ -24,7 +24,7 @@ use std::collections::BTreeMap;
 pub const MAX_UNIT_SHIELD: i64 = 8;
 
 /// Trainable strategic policy for `LogisticsUnit` and `MedicalUnit` (16 parameters, saved to
-/// `examples/groundsim/data/support-policy.json`). Replaces brittle ping-pong evasion with
+/// `crates/groundsim/data/support-policy.json`). Replaces brittle ping-pong evasion with
 /// threat-aware detour routing, partner target deconfliction, and learned urgency weights.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SupportPolicy {
@@ -81,7 +81,7 @@ impl SupportPolicy {
 }
 
 /// Dedicated trainable agent for `LogisticsUnit` (**Log V4**, 12 parameters, saved to
-/// `examples/groundsim/data/log-v4-policy.json`). Optimized for maximum units served and
+/// `crates/groundsim/data/log-v4-policy.json`). Optimized for maximum units served and
 /// deliveries rather than passive survival.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct LogV4Policy {
@@ -187,7 +187,7 @@ impl LogV4Policy {
 }
 
 /// Dedicated trainable agent for `MedicalUnit` (**Med V4**, 8 parameters, saved to
-/// `examples/groundsim/data/med-v4-policy.json`). Optimized for maximum wounded units healed
+/// `crates/groundsim/data/med-v4-policy.json`). Optimized for maximum wounded units healed
 /// and total HP restored, willing to sacrifice itself under fire to save allies.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MedV4Policy {

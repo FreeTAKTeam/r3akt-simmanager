@@ -144,12 +144,12 @@ pub fn prepare_profile(
     let mut template = ExperimentTemplate::from_json(&read(path)?)?;
     if simmanager {
         let refs = &mut template.model_references;
-        if refs.scenario != "examples/groundsim/data/hybrid/ground-hybrid-scenario.json" {
+        if refs.scenario != "crates/groundsim/data/hybrid/ground-hybrid-scenario.json" {
             return Err("SimManager 2.1 requires the standard hybrid scenario".into());
         }
-        refs.scenario = "examples/groundsim/data/hybrid/simmanager-21.json".into();
+        refs.scenario = "crates/groundsim/data/hybrid/simmanager-21.json".into();
         refs.metamodel_layers
-            .push("examples/groundsim/data/hybrid/ground-armor-layer.json".into());
+            .push("crates/groundsim/data/hybrid/ground-armor-layer.json".into());
         template.id.push_str("-simmanager21");
         template.name.push_str(" · SimManager 2.1");
     }

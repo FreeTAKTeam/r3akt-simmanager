@@ -1,10 +1,10 @@
 # GroundSim 2.1 — heterogeneous multi-agent game environment
 
-GroundSim 2.1 is an additive, opt-in extension of GroundSim 2.0 ([ADR-029](../../adr/ADR-029-hybrid-simulation.md)) in `examples/groundsim`. It adds two game-piece kinds, one observation contract shared by native agents and MCP players, one authoritative match result, and a seeded, mirrored experiment runner for experiments G–O.
+GroundSim 2.1 is an additive, opt-in extension of GroundSim 2.0 ([ADR-029](https://github.com/DafrionTech/DigitalRust/blob/9d157266a0fae10dffa11e9b4923bf44bc3b34fb/docs/adr/ADR-029-hybrid-simulation.md)) in `crates/groundsim`. It adds two game-piece kinds, one observation contract shared by native agents and MCP players, one authoritative match result, and a seeded, mirrored experiment runner for experiments G–O.
 
 GroundSim is a synthetic, turn-based hex-board computer game for AI-agent research. Every piece, property and number in it is a fictional game-design variable. It models no physical hardware, follows no real-world specification and supports no real-world performance claim.
 
-Status: implemented and tested locally; decisions **Proposed**, owner approval pending ([ADR register](../../adr/README.md), ADR-028 and ADR-029 amendments). Passing tests are evidence, not certification. Primary evaluation results (200 seeds × 2 mirrored games per arm) are in [experimental-results.md](experimental-results.md); they include a regression of the round-2 networks on experiment G.
+Status: implemented and tested locally; decisions **Proposed**, owner approval pending ([ADR register](https://github.com/DafrionTech/DigitalRust/blob/9d157266a0fae10dffa11e9b4923bf44bc3b34fb/docs/adr/README.md), ADR-028 and ADR-029 amendments). Passing tests are evidence, not certification. Primary evaluation results (200 seeds × 2 mirrored games per arm) are in [experimental-results.md](experimental-results.md); they include a regression of the round-2 networks on experiment G.
 
 ## What changes, and what does not
 
@@ -40,7 +40,7 @@ Status: implemented and tested locally; decisions **Proposed**, owner approval p
 | [limitations.md](limitations.md) | Known limitations and open points |
 | [reproducibility.md](reproducibility.md) | Commands, seeds, machine-dependent parts |
 
-The spectator (`hybrid_director`, Rune hybrid viewer) and `examples/groundsim/skills/groundsim-commander/SKILL.md` are being updated for the new pieces in a separate part of this change; this documentation does not describe them.
+The spectator (`hybrid_director`, Rune hybrid viewer) and `crates/groundsim/skills/groundsim-commander/SKILL.md` are being updated for the new pieces in a separate part of this change; this documentation does not describe them.
 
 ## Owner sign-off required
 
@@ -59,4 +59,4 @@ Done:
 | Item | Decision | Where |
 |---|---|---|
 | Legacy scenario board | Legacy scenario resized to 60×43 and baseline re-recorded — decided by owner 2026-12-13 | [regression-baseline.md](regression-baseline.md) |
-| SimManager line-up | SimManager plays all experiments with the armor line-up (`--scenario armor --board 60x43 --lineup 10,1,1`) | `clients/dionysus-ui-rune/examples/groundsim_hybrid.rs` |
+| SimManager line-up | SimManager plays all experiments with the armor line-up (`--scenario armor --board 60x43 --lineup 10,1,1`) | `apps/simmanager/src/main.rs` |

@@ -87,7 +87,7 @@
       }
     },
     "note": "Side A is red in the unmirrored game; the mirrored game swaps agents, observation modes and compositions. Point costs are provisional reporting values (legacy kinds assumed 1.0).",
-    "trained_agents": "Round 2 of train_v21 trained on seeds 60000+ over boards 50x25, 50x35, 60x43 and line-ups 8G+1T+1D, 10G+1T+1D, 10G+2T+1D (plus experiment G armor_vs_ground for non-drone targets) and gated on seeds 70000-70011 mirrored over the same boards and line-ups. Training logs: examples/groundsim/data/hybrid/training/.",
+    "trained_agents": "Round 2 of train_v21 trained on seeds 60000+ over boards 50x25, 50x35, 60x43 and line-ups 8G+1T+1D, 10G+1T+1D, 10G+2T+1D (plus experiment G armor_vs_ground for non-drone targets) and gated on seeds 70000-70011 mirrored over the same boards and line-ups. Training logs: crates/groundsim/data/hybrid/training/.",
     "held_out": "Board size 70x51 is not in the training set (50x25, 50x35, 60x43) and is larger than all of them in both directions."
   },
   "arms": [

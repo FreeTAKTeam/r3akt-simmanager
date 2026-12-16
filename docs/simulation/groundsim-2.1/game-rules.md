@@ -1,6 +1,6 @@
 # Game rules
 
-This page covers what 2.1 adds or changes. Unchanged GroundSim 2.0 rules (movement of support pieces, zone control, SD stocks, service availability) are in `examples/groundsim/README.md` and [ADR-029](../../adr/ADR-029-hybrid-simulation.md). All values are fictional game parameters.
+This page covers what 2.1 adds or changes. Unchanged GroundSim 2.0 rules (movement of support pieces, zone control, SD stocks, service availability) are in `crates/groundsim/README.md` and [ADR-029](https://github.com/DafrionTech/DigitalRust/blob/9d157266a0fae10dffa11e9b4923bf44bc3b34fb/docs/adr/ADR-029-hybrid-simulation.md). All values are fictional game parameters.
 
 ## Pieces
 

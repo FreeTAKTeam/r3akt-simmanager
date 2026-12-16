@@ -326,7 +326,7 @@ impl Manager {
             && self.current().is_some_and(|(_, t)| {
                 t.domain == "groundsim"
                     && t.model_references.scenario
-                        == "examples/groundsim/data/hybrid/ground-hybrid-scenario.json"
+                        == "crates/groundsim/data/hybrid/ground-hybrid-scenario.json"
             })
     }
 
@@ -391,7 +391,7 @@ impl Manager {
         } else if self.simmanager && self.standard_scenario() {
             fs::read(
                 self.root
-                    .join("examples/groundsim/data/hybrid/simmanager-21.json"),
+                    .join("crates/groundsim/data/hybrid/simmanager-21.json"),
             )
             .map_err(|error| error.to_string())?
         } else {
