@@ -1165,7 +1165,7 @@ dependencies = [
 [[package]]
 name = "digitalrust-axum"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 dependencies = [
  "axum",
  "digitalrust-codecs",
@@ -1180,7 +1180,7 @@ dependencies = [
 [[package]]
 name = "digitalrust-client-core"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 dependencies = [
  "digitalrust-core",
 ]
@@ -1188,7 +1188,7 @@ dependencies = [
 [[package]]
 name = "digitalrust-client-http"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 dependencies = [
  "digitalrust-client-core",
  "digitalrust-core",
@@ -1204,7 +1204,7 @@ dependencies = [
 [[package]]
 name = "digitalrust-client-runtime"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 dependencies = [
  "digitalrust-client-core",
  "digitalrust-core",
@@ -1213,7 +1213,7 @@ dependencies = [
 [[package]]
 name = "digitalrust-codecs"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 dependencies = [
  "digitalrust-core",
  "hmac",
@@ -1224,7 +1224,7 @@ dependencies = [
 [[package]]
 name = "digitalrust-conformance"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 dependencies = [
  "digitalrust-core",
  "digitalrust-runtime",
@@ -1234,12 +1234,12 @@ dependencies = [
 [[package]]
 name = "digitalrust-core"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 
 [[package]]
 name = "digitalrust-runtime"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 dependencies = [
  "digitalrust-core",
 ]
@@ -1247,7 +1247,7 @@ dependencies = [
 [[package]]
 name = "digitalrust-simulation"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 dependencies = [
  "serde",
  "serde_json",
@@ -1256,12 +1256,12 @@ dependencies = [
 [[package]]
 name = "digitalrust-simulation-c2sim"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 
 [[package]]
 name = "digitalrust-simulation-fabric"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 dependencies = [
  "digitalrust-simulation",
  "r3akt-event-broker 0.17.0 (registry+https://github.com/rust-lang/crates.io-index)",
@@ -1271,7 +1271,7 @@ dependencies = [
 [[package]]
 name = "digitalrust-simulation-hybrid"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 dependencies = [
  "digitalrust-simulation",
  "serde",
@@ -1283,7 +1283,7 @@ dependencies = [
 [[package]]
 name = "digitalrust-simulation-krabmaga"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 dependencies = [
  "digitalrust-simulation",
  "krabmaga",
@@ -1292,7 +1292,7 @@ dependencies = [
 [[package]]
 name = "digitalrust-view"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 dependencies = [
  "oxiri",
  "serde",
@@ -1304,12 +1304,12 @@ dependencies = [
 [[package]]
 name = "dionysus-theme"
 version = "0.0.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 
 [[package]]
 name = "dionysus-ui-rune"
 version = "0.0.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 dependencies = [
  "axum",
  "blake3",
@@ -1333,7 +1333,7 @@ dependencies = [
 [[package]]
 name = "dionysus-visualization"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=ca10a368c658d8940adbbda23fd9edca4f3b8ea2#ca10a368c658d8940adbbda23fd9edca4f3b8ea2"
+source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
 dependencies = [
  "digitalrust-core",
  "digitalrust-view",
