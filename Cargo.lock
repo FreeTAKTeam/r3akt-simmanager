@@ -1247,7 +1247,7 @@ dependencies = [
 [[package]]
 name = "digitalrust-simulation"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
+source = "git+https://github.com/DafrionTech/dafrion-sim?rev=f49aabeceecdb7b964f0b80aa4d94ab095d33e67#f49aabeceecdb7b964f0b80aa4d94ab095d33e67"
 dependencies = [
  "serde",
  "serde_json",
@@ -1256,12 +1256,12 @@ dependencies = [
 [[package]]
 name = "digitalrust-simulation-c2sim"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
+source = "git+https://github.com/DafrionTech/dafrion-sim?rev=f49aabeceecdb7b964f0b80aa4d94ab095d33e67#f49aabeceecdb7b964f0b80aa4d94ab095d33e67"
 
 [[package]]
 name = "digitalrust-simulation-fabric"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
+source = "git+https://github.com/DafrionTech/dafrion-sim?rev=f49aabeceecdb7b964f0b80aa4d94ab095d33e67#f49aabeceecdb7b964f0b80aa4d94ab095d33e67"
 dependencies = [
  "digitalrust-simulation",
  "r3akt-event-broker 0.17.0 (registry+https://github.com/rust-lang/crates.io-index)",
@@ -1271,7 +1271,7 @@ dependencies = [
 [[package]]
 name = "digitalrust-simulation-hybrid"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
+source = "git+https://github.com/DafrionTech/dafrion-sim?rev=f49aabeceecdb7b964f0b80aa4d94ab095d33e67#f49aabeceecdb7b964f0b80aa4d94ab095d33e67"
 dependencies = [
  "digitalrust-simulation",
  "serde",
@@ -1283,7 +1283,7 @@ dependencies = [
 [[package]]
 name = "digitalrust-simulation-krabmaga"
 version = "0.1.0"
-source = "git+https://github.com/DafrionTech/DigitalRust?rev=876e8609914fccdb5088b525320bb6b15d84d57f#876e8609914fccdb5088b525320bb6b15d84d57f"
+source = "git+https://github.com/DafrionTech/dafrion-sim?rev=f49aabeceecdb7b964f0b80aa4d94ab095d33e67#f49aabeceecdb7b964f0b80aa4d94ab095d33e67"
 dependencies = [
  "digitalrust-simulation",
  "krabmaga",
