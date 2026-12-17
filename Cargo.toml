@@ -9,16 +9,17 @@ license = "EPL-2.0"
 [workspace.lints.rust]
 unsafe_code = "forbid"
 
-# DigitalRust, pinned by revision (ADR-031). No code is copied from it. This revision is on
-# DigitalRust main.
+# The simulation crates come from DafrionTech/dafrion-sim (ADR-032) and the Dionysus UI crates from
+# DigitalRust (ADR-031), each pinned by revision. No code is copied from them. Both revisions are on
+# their repository's main.
 # The Rune revision below must stay the one this DigitalRust revision's
 # clients/dionysus-ui-rune/Cargo.toml pins: bump them together.
 [workspace.dependencies]
-digitalrust-simulation = { git = "https://github.com/DafrionTech/DigitalRust", rev = "876e8609914fccdb5088b525320bb6b15d84d57f" }
-digitalrust-simulation-krabmaga = { git = "https://github.com/DafrionTech/DigitalRust", rev = "876e8609914fccdb5088b525320bb6b15d84d57f" }
-digitalrust-simulation-fabric = { git = "https://github.com/DafrionTech/DigitalRust", rev = "876e8609914fccdb5088b525320bb6b15d84d57f" }
-digitalrust-simulation-c2sim = { git = "https://github.com/DafrionTech/DigitalRust", rev = "876e8609914fccdb5088b525320bb6b15d84d57f" }
-digitalrust-simulation-hybrid = { git = "https://github.com/DafrionTech/DigitalRust", rev = "876e8609914fccdb5088b525320bb6b15d84d57f" }
+digitalrust-simulation = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "f49aabeceecdb7b964f0b80aa4d94ab095d33e67" }
+digitalrust-simulation-krabmaga = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "f49aabeceecdb7b964f0b80aa4d94ab095d33e67" }
+digitalrust-simulation-fabric = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "f49aabeceecdb7b964f0b80aa4d94ab095d33e67" }
+digitalrust-simulation-c2sim = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "f49aabeceecdb7b964f0b80aa4d94ab095d33e67" }
+digitalrust-simulation-hybrid = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "f49aabeceecdb7b964f0b80aa4d94ab095d33e67" }
 dionysus-theme = { git = "https://github.com/DafrionTech/DigitalRust", rev = "876e8609914fccdb5088b525320bb6b15d84d57f" }
 dionysus-visualization = { git = "https://github.com/DafrionTech/DigitalRust", rev = "876e8609914fccdb5088b525320bb6b15d84d57f" }
 dionysus-ui-rune = { git = "https://github.com/DafrionTech/DigitalRust", rev = "876e8609914fccdb5088b525320bb6b15d84d57f" }
