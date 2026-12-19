@@ -15,11 +15,11 @@ unsafe_code = "forbid"
 # The Rune revision below must stay the one this DigitalRust revision's
 # clients/dionysus-ui-rune/Cargo.toml pins: bump them together.
 [workspace.dependencies]
-digitalrust-simulation = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "f49aabeceecdb7b964f0b80aa4d94ab095d33e67" }
-digitalrust-simulation-krabmaga = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "f49aabeceecdb7b964f0b80aa4d94ab095d33e67" }
-digitalrust-simulation-fabric = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "f49aabeceecdb7b964f0b80aa4d94ab095d33e67" }
-digitalrust-simulation-c2sim = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "f49aabeceecdb7b964f0b80aa4d94ab095d33e67" }
-digitalrust-simulation-hybrid = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "f49aabeceecdb7b964f0b80aa4d94ab095d33e67" }
+digitalrust-simulation = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "a332b64c30644c130545e88fc71c68528ea0ce3e" }
+digitalrust-simulation-krabmaga = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "a332b64c30644c130545e88fc71c68528ea0ce3e" }
+digitalrust-simulation-fabric = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "a332b64c30644c130545e88fc71c68528ea0ce3e" }
+digitalrust-simulation-c2sim = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "a332b64c30644c130545e88fc71c68528ea0ce3e" }
+digitalrust-simulation-hybrid = { git = "https://github.com/DafrionTech/dafrion-sim", rev = "a332b64c30644c130545e88fc71c68528ea0ce3e" }
 dionysus-theme = { git = "https://github.com/DafrionTech/DigitalRust", rev = "876e8609914fccdb5088b525320bb6b15d84d57f" }
 dionysus-visualization = { git = "https://github.com/DafrionTech/DigitalRust", rev = "876e8609914fccdb5088b525320bb6b15d84d57f" }
 dionysus-ui-rune = { git = "https://github.com/DafrionTech/DigitalRust", rev = "876e8609914fccdb5088b525320bb6b15d84d57f" }
